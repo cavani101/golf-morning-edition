@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golf Morning Edition — 2026-12-24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sans: 'Inter', system-ui, sans-serif;
+  --serif: 'Fraunces', Georgia, serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: #111;
+  color: #eee;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Cover ──────────────────────────────────────────────────── */
+.cover {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0A0E1A 0%, #1A2A1A 50%, #0D1B0D 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.cover-kicker {
+  font-family: var(--sans);
+  font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #7ECB8F;
+  margin-bottom: 1.5rem;
+}
+
+.cover-title {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 900;
+  line-height: 0.95;
+  color: #F5F0E8;
+  margin-bottom: 0.4em;
+}
+
+.cover-title em {
+  font-style: italic;
+  color: #C9A84C;
+}
+
+.cover-date {
+  font-family: var(--sans);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-weight: 300;
+  color: rgba(245,240,232,0.6);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.cover-issue {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: rgba(245,240,232,0.35);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+}
+
+.exec-count {
+  display: inline-block;
+  background: #C0392B;
+  color: #FAF0F0;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.35em 1em;
+  border-radius: 2px;
+  margin-bottom: 3rem;
+}
+
+.cover-scroll {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: rgba(245,240,232,0.3);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ── Story spreads ──────────────────────────────────────────── */
+.spread {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 6vw, 5rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.spread-inner {
+  max-width: 900px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.bg-numeral {
+  position: absolute;
+  top: -0.15em;
+  right: -0.05em;
+  font-family: var(--serif);
+  font-size: clamp(12rem, 30vw, 22rem);
+  font-weight: 900;
+  line-height: 1;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.category-tag {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.3em 0.85em;
+  border-radius: 2px;
+}
+
+.source-tag {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.rank-line {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.story-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.exec-badge {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1.5rem;
+  background: rgba(255,255,255,0.05);
+}
+
+.exec-label {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.exec-why {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+.teaser {
+  font-family: var(--sans);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 72ch;
+  position: relative;
+  z-index: 2;
+}
+
+.read-link {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  padding-bottom: 0.1em;
+  position: relative;
+  z-index: 2;
+  transition: opacity 0.2s;
+}
+
+.read-link:hover { opacity: 0.7; }
+
+/* ── And Finally banner ─────────────────────────────────────── */
+.and-finally-banner {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  opacity: 0.7;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Additional sources row ─────────────────────────────────── */
+.also-row {
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+  position: relative;
+  z-index: 2;
+}
+.also-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  flex-shrink: 0;
+  margin-right: 0.25rem;
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.footer {
+  background: #0A0E1A;
+  color: rgba(245,240,232,0.4);
+  text-align: center;
+  padding: 3rem 2rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .bg-numeral { font-size: 8rem; }
+  .story-title { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="cover">
+  <div class="cover-kicker">Golf Industry Intelligence</div>
+  <h1 class="cover-title">The Morning<br><em>Edition</em></h1>
+  <div class="cover-date">Thursday, December 24, 2026</div>
+  <div class="cover-issue">Issue #0723 &nbsp;·&nbsp; 10 Curated Stories</div>
+  <span class="exec-count">2 exec alerts inside</span>
+  <div class="cover-scroll">Scroll to read ↓</div>
+</div>
+
+
+  <section class="spread" style="background:#F5F0E8; color:#1A1A2E; ">
+    <div class="spread-inner">
+      <div class="bg-numeral" style="color:rgba(26,26,46,0.08);">01</div>
+
+      
+
+      <div class="meta-row">
+        <span class="category-tag" style="background:#1A1A2E; color:#F5F0E8;">Investment & M&A</span>
+        <span class="source-tag" style="color:#1A1A2E;">SGB Online</span>
+      </div>
+
+      <div class="rank-line" style="color:#1A1A2E;">No. 1</div>
+
+      <h2 class="story-title" style="font-size:clamp(2rem, 4vw, 3.2rem); color:#1A1A2E;">
+        <a href="https://sgbonline.com/exec-taylormade-sold-in-2-85-billion-deal-to-u-s-led-investment-consortium/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">TaylorMade Sold in $2.85B Deal to Cynosure-Led Investment Consortium</a>
+      </h2>
+
+      
+    <div class="exec-badge" style="border-left: 4px solid #1A1A2E; color: #1A1A2E;">
+      <span class="exec-label">⚑ EXEC ALERT</span>
+      <span class="exec-why">Largest golf equipment M&A deal in years — reshapes competitive landscape and signals strong investor confidence in golf's growth trajectory.</span>
+    </div>
+
+      <p class="teaser" style="color:#1A1A2E; opacity:0.82;">Centroid is exiting its ownership of TaylorMade after five years, selling the golf equipment giant to a U.S.-led consortium headed by Cynosure, Checketts Sports Capital, and Entrada Partners in a deal valued at $2.85 billion. The transaction marks TaylorMade's fifth ownership change since its 1979 founding, underscoring the brand's enduring value and the continued appetite for major golf industry assets.</p>
+
+      <a class="read-link" href="https://sgbonline.com/exec-taylormade-sold-in-2-85-billion-deal-to-u-s-led-investment-consortium/" target="_blank" rel="noopener"
+         style="color:#1A1A2E; border-bottom: 2px solid #1A1A2E;">
+        Read full story &#8599;
+      </a>
+      
+      <div class="also-row" style="border-top:1px solid #1A1A2E33;">
+        <span class="also-label" style="color:#1A1A2E;">Also reported by:</span>
+        <a href="https://finance.yahoo.com/small-business/articles/centroid-sell-taylormade-group-led-182900330.html" target="_blank" rel="noopener" style="color:#1A1A2E; text-decoration:none; border-bottom:1px solid #1A1A2E66;">Yahoo Finance&nbsp;&#8599;</a> &nbsp;·&nbsp; <a href="https://www.alternativeswatch.com/2026/12/21/centroid-taylormade-sale-cynosure-checketts-entrada/" target="_blank" rel="noopener" style="color:#1A1A2E; text-decoration:none; border-bottom:1px solid #1A1A2E66;">Alternatives Watch&nbsp;&#8599;</a> &nbsp;·&nbsp; <a href="https://pulse2.com/cynosure-checketts-sports-capital-led-group-to-acquire-taylormade-from-centroid/" target="_blank" rel="noopener" style="color:#1A1A2E; text-decoration:none; border-bottom:1px solid #1A1A2E66;">Pulse2&nbsp;&#8599;</a> &nbsp;·&nbsp; <a href="https://www.justeconomix.com/en-us/articles/154912" target="_blank" rel="noopener" style="color:#1A1A2E; text-decoration:none; border-bottom:1px solid #1A1A2E66;">JustEconomix&nbsp;&#8599;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="spread" style="background:#0D1B2A; color:#E8E0D0; ">
+    <div class="spread-inner">
+      <div class="bg-numeral" style="color:rgba(201,168,76,0.12);">02</div>
+
+      
+
+      <div class="meta-row">
+        <span class="category-tag" style="background:#C9A84C; color:#0D1B2A;">Investment & M&A</span>
+        <span class="source-tag" style="color:#C9A84C;">Athletech News</span>
+      </div>
+
+      <div class="rank-line" style="color:#C9A84C;">No. 2</div>
+
+      <h2 class="story-title" style="font-size:clamp(2rem, 4vw, 3.2rem); color:#E8E0D0;">
+        <a href="https://athletechnews.com/xplor-technologies-to-acquire-golf-genius/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">Xplor Technologies to Acquire Golf Genius Software Platform</a>
+      </h2>
+
+      
+    <div class="exec-badge" style="border-left: 4px solid #C9A84C; color: #C9A84C;">
+      <span class="exec-label">⚑ EXEC ALERT</span>
+      <span class="exec-why">Consolidation in golf software/SaaS — could affect vendor relationships and platform choices for courses and clubs.</span>
+    </div>
+
+      <p class="teaser" style="color:#E8E0D0; opacity:0.82;">Xplor Technologies has announced its acquisition of Golf Genius, significantly expanding its footprint in the golf technology and club management software space. The deal positions Xplor to deepen its SaaS offering across the golf operations ecosystem, adding Golf Genius's tournament management and league tools to its portfolio.</p>
+
+      <a class="read-link" href="https://athletechnews.com/xplor-technologies-to-acquire-golf-genius/" target="_blank" rel="noopener"
+         style="color:#C9A84C; border-bottom: 2px solid #C9A84C;">
+        Read full story &#8599;
+      </a>
+      
+    </div>
+  </section>
+
+  <section class="spread" style="background:#FAF0F0; color:#1A0A0A; ">
+    <div class="spread-inner">
+      <div class="bg-numeral" style="color:rgba(192,57,43,0.07);">03</div>
+
+      
+
+      <div class="meta-row">
+        <span class="category-tag" style="background:#C0392B; color:#FAF0F0;">Technology</span>
+        <span class="source-tag" style="color:#C0392B;">Financial Times Markets</span>
+      </div>
+
+      <div class="rank-line" style="color:#C0392B;">No. 3</div>
+
+      <h2 class="story-title" style="font-size:clamp(2rem, 4vw, 3.2rem); color:#1A0A0A;">
+        <a href="https://markets.ft.com/data/announce/detail?dockey=600-202612221655PR_NEWS_USPRX____FL25885-1" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">Squeez Integrates With Lightspeed Golf, Unlocking 2,000+ Course Operators</a>
+      </h2>
+
+      
+
+      <p class="teaser" style="color:#1A0A0A; opacity:0.82;">Squeez has integrated with Lightspeed Golf's platform, giving over 2,000 course operators access to loyalty-driven demand tools and incremental revenue from available tee times. The partnership aims to help operators monetise unsold inventory through a consumer-facing marketplace.</p>
+
+      <a class="read-link" href="https://markets.ft.com/data/announce/detail?dockey=600-202612221655PR_NEWS_USPRX____FL25885-1" target="_blank" rel="noopener"
+         style="color:#C0392B; border-bottom: 2px solid #C0392B;">
+        Read full story &#8599;
+      </a>
+      
+      <div class="also-row" style="border-top:1px solid #C0392B33;">
+        <span class="also-label" style="color:#C0392B;">Also reported by:</span>
+        <a href="https://www.tradingview.com/news/tradingview:1993279a14610:0-squeez-inc-integrates-with-lightspeed-golf-for-2-000-operators/" target="_blank" rel="noopener" style="color:#C0392B; text-decoration:none; border-bottom:1px solid #C0392B66;">TradingView&nbsp;&#8599;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="spread" style="background:#0A1A0A; color:#CCFFCC; font-family: 'Courier New', monospace;">
+    <div class="spread-inner">
+      <div class="bg-numeral" style="color:rgba(0,255,65,0.08);">04</div>
+
+      
+
+      <div class="meta-row">
+        <span class="category-tag" style="background:#00FF41; color:#0A1A0A;">Investment & M&A</span>
+        <span class="source-tag" style="color:#00FF41;">Golf Course Industry</span>
+      </div>
+
+      <div class="rank-line" style="color:#00FF41;">No. 4</div>
+
+      <h2 class="story-title" style="font-size:clamp(2rem, 4vw, 3.2rem); color:#CCFFCC;">
+        <a href="https://www.golfcourseindustry.com/news/evergreen-verde-river-golf-social-club/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">Evergreen Acquires Verde River Golf & Social Club</a>
+      </h2>
+
+      
+
+      <p class="teaser" style="color:#CCFFCC; opacity:0.82;">Evergreen has completed the acquisition of Verde River Golf & Social Club, adding another property to its growing portfolio. The deal continues the trend of consolidation among multi-course operators targeting lifestyle-oriented golf communities.</p>
+
+      <a class="read-link" href="https://www.golfcourseindustry.com/news/evergreen-verde-river-golf-social-club/" target="_blank" rel="noopener"
+         style="color:#00FF41; border-bottom: 2px solid #00FF41;">
+        Read full story &#8599;
+      </a>
+      
+    </div>
+  </section>
+
+  <section class="spread" style="background:#FEFBF3; color:#2C1810; ">
+    <div class="spread-inner">
+      <div class="bg-numeral" style="color:rgba(92,61,30,0.07);">05</div>
+
+      
+
+      <div class="meta-row">
+        <span class="category-tag" style="background:#5C3D1E; color:#FEFBF3;">Technology</span>
+        <span class="source-tag" style="color:#5C3D1E;">Golf Business News</span>
+      </div>
+
+      <div class="rank-line" style="color:#5C3D1E;">No. 5</div>
+
+      <h2 class="story-title" style="font-size:clamp(2rem, 4vw, 3.2rem); color:#2C1810;">
+        <a href="https://golfbusinessnews.com/news/exhibitions-and-conferences/pga-show-introduces-the-swing-zone-powered-by-inrange/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">PGA Show Launches 'Swing Zone' Powered by Inrange Technology</a>
+      </h2>
+
+      
+
+      <p class="teaser" style="color:#2C1810; opacity:0.82;">The PGA Show has introduced a new interactive experience area called the Swing Zone, powered by Inrange's range technology platform. The feature signals Inrange's growing prominence as a technology partner at major industry trade events and highlights the Show's pivot toward experiential tech showcases.</p>
+
+      <a class="read-link" href="https://golfbusinessnews.com/news/exhibitions-and-conferences/pga-show-introduces-the-swing-zone-powered-by-inrange/" target="_blank" rel="noopener"
+         style="color:#5C3D1E; border-bottom: 2px solid #5C3D1E;">
+        Read full story &#8599;
+      </a>
+      
+    </div>
+  </section>
+
+  <section class="spread" style="background:#1C1C1C; color:#F0F0F0; ">
+    <div class="spread-inner">
+      <div class="bg-numeral" style="color:rgba(240,224,64,0.10);">06</div>
+
+      
+
+      <div class="meta-row">
+        <span class="category-tag" style="background:#F0E040; color:#1C1C1C;">Apparel</span>
+        <span class="source-tag" style="color:#F0E040;">Golf Business News</span>
+      </div>
+
+      <div class="rank-line" style="color:#F0E040;">No. 6</div>
+
+      <h2 class="story-title" style="font-size:clamp(2rem, 4vw, 3.2rem); color:#F0F0F0;">
+        <a href="https://golfbusinessnews.com/news/sponsorship-and-events/j-lindeberg-joins-next-golf-tour-as-official-partner/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">J Lindeberg Signs On as Official Partner of Next Golf Tour</a>
+      </h2>
+
+      
+
+      <p class="teaser" style="color:#F0F0F0; opacity:0.82;">Premium golf apparel brand J Lindeberg has become the official partner of the Next Golf Tour, expanding its competitive golf sponsorship presence. The partnership pairs a fashion-forward brand with an emerging tour, reflecting apparel companies' appetite for new sponsorship inventory beyond the established circuits.</p>
+
+      <a class="read-link" href="https://golfbusinessnews.com/news/sponsorship-and-events/j-lindeberg-joins-next-golf-tour-as-official-partner/" target="_blank" rel="noopener"
+         style="color:#F0E040; border-bottom: 2px solid #F0E040;">
+        Read full story &#8599;
+      </a>
+      
+    </div>
+  </section>
+
+  <section class="spread" style="background:#EEF2EE; color:#1A2E18; ">
+    <div class="spread-inner">
+      <div class="bg-numeral" style="color:rgba(45,90,39,0.07);">07</div>
+
+      
+
+      <div class="meta-row">
+        <span class="category-tag" style="background:#2D5A27; color:#EEF2EE;">Investment & M&A</span>
+        <span class="source-tag" style="color:#2D5A27;">The Golf Business</span>
+      </div>
+
+      <div class="rank-line" style="color:#2D5A27;">No. 7</div>
+
+      <h2 class="story-title" style="font-size:clamp(2rem, 4vw, 3.2rem); color:#1A2E18;">
+        <a href="https://thegolfbusiness.co.uk/2026/12/crow-wood-golf-club-enters-administration-with-nine-redundancies/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">Crow Wood Golf Club Enters Administration With Nine Redundancies</a>
+      </h2>
+
+      
+
+      <p class="teaser" style="color:#1A2E18; opacity:0.82;">Crow Wood Golf Club has entered administration, resulting in nine redundancies. The collapse serves as a cautionary signal about financial pressures facing mid-market clubs, even as the broader golf industry reports strong participation trends.</p>
+
+      <a class="read-link" href="https://thegolfbusiness.co.uk/2026/12/crow-wood-golf-club-enters-administration-with-nine-redundancies/" target="_blank" rel="noopener"
+         style="color:#2D5A27; border-bottom: 2px solid #2D5A27;">
+        Read full story &#8599;
+      </a>
+      
+    </div>
+  </section>
+
+  <section class="spread" style="background:#FFFFFF; color:#000000; ">
+    <div class="spread-inner">
+      <div class="bg-numeral" style="color:rgba(0,0,0,0.05);">08</div>
+
+      
+
+      <div class="meta-row">
+        <span class="category-tag" style="background:#000000; color:#FFFFFF;">Technology</span>
+        <span class="source-tag" style="color:#000000;">Business Insider Markets</span>
+      </div>
+
+      <div class="rank-line" style="color:#000000;">No. 8</div>
+
+      <h2 class="story-title" style="font-size:clamp(2rem, 4vw, 3.2rem); color:#000000;">
+        <a href="https://markets.businessinsider.com/northampton-to-welcome-new-sim-club-with-eight-trackman-golf-simulator-bays/89213965-zyjhbz" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">Northampton Gets New SIM Club With Eight TrackMan Simulator Bays</a>
+      </h2>
+
+      
+
+      <p class="teaser" style="color:#000000; opacity:0.82;">A new indoor golf venue featuring eight TrackMan simulator bays is set to open in Northampton, adding to the growing wave of simulator-based entertainment golf venues across the UK. The proliferation of multi-bay TrackMan facilities underscores the platform's dominance in the commercial simulator market.</p>
+
+      <a class="read-link" href="https://markets.businessinsider.com/northampton-to-welcome-new-sim-club-with-eight-trackman-golf-simulator-bays/89213965-zyjhbz" target="_blank" rel="noopener"
+         style="color:#000000; border-bottom: 2px solid #000000;">
+        Read full story &#8599;
+      </a>
+      
+      <div class="also-row" style="border-top:1px solid #00000033;">
+        <span class="also-label" style="color:#000000;">Also reported by:</span>
+        <a href="https://www.thecourier.co.uk/fp/business-environment/business/5644687/golf-simulator-open-stirling-birdie-room/" target="_blank" rel="noopener" style="color:#000000; text-decoration:none; border-bottom:1px solid #00000066;">The Courier&nbsp;&#8599;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="spread" style="background:#FDF4EE; color:#1E0E00; ">
+    <div class="spread-inner">
+      <div class="bg-numeral" style="color:rgba(181,84,26,0.08);">09</div>
+
+      
+
+      <div class="meta-row">
+        <span class="category-tag" style="background:#B5541A; color:#FDF4EE;">Investment & M&A</span>
+        <span class="source-tag" style="color:#B5541A;">Stock Titan</span>
+      </div>
+
+      <div class="rank-line" style="color:#B5541A;">No. 9</div>
+
+      <h2 class="story-title" style="font-size:clamp(2rem, 4vw, 3.2rem); color:#1E0E00;">
+        <a href="https://www.stocktitan.net/sec-filings/GOLF/form-4-acushnet-holdings-corp-insider-trading-activity-58b44c4645bc.html" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">Acushnet Insider Activity: Executive Acquires Shares via Dividend Equivalents</a>
+      </h2>
+
+      
+
+      <p class="teaser" style="color:#1E0E00; opacity:0.82;">An SEC Form 4 filing reveals Acushnet Holdings executive Yoon acquired 66.25 shares through dividend equivalents. While a minor transaction, insider activity at the Titleist and FootJoy parent company is always worth monitoring for signals on executive confidence.</p>
+
+      <a class="read-link" href="https://www.stocktitan.net/sec-filings/GOLF/form-4-acushnet-holdings-corp-insider-trading-activity-58b44c4645bc.html" target="_blank" rel="noopener"
+         style="color:#B5541A; border-bottom: 2px solid #B5541A;">
+        Read full story &#8599;
+      </a>
+      
+    </div>
+  </section>
+
+  <section class="spread" style="background:#1E2329; color:#E2E8F0; ">
+    <div class="spread-inner">
+      <div class="bg-numeral" style="color:rgba(160,174,192,0.10);">10</div>
+
+      
+
+      <div class="meta-row">
+        <span class="category-tag" style="background:#A0AEC0; color:#1E2329;">Travel & Development</span>
+        <span class="source-tag" style="color:#A0AEC0;">Community Impact</span>
+      </div>
+
+      <div class="rank-line" style="color:#A0AEC0;">No. 10</div>
+
+      <h2 class="story-title" style="font-size:clamp(2rem, 4vw, 3.2rem); color:#E2E8F0;">
+        <a href="https://communityimpact.com/spring-klein/business/back-nine-golf-to-open-vintage-park-location/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">Back Nine Golf Simulator Bars Expanding With New Locations for 2027</a>
+      </h2>
+
+      
+
+      <p class="teaser" style="color:#E2E8F0; opacity:0.82;">Back Nine Golf is opening multiple new simulator-bar locations ahead of 2027, including a Houston-area venue with 24-hour access and four Full Swing bays. The expansion reflects the booming demand for social golf entertainment concepts that blend simulator tech with food and beverage.</p>
+
+      <a class="read-link" href="https://communityimpact.com/spring-klein/business/back-nine-golf-to-open-vintage-park-location/" target="_blank" rel="noopener"
+         style="color:#A0AEC0; border-bottom: 2px solid #A0AEC0;">
+        Read full story &#8599;
+      </a>
+      
+      <div class="also-row" style="border-top:1px solid #A0AEC033;">
+        <span class="also-label" style="color:#A0AEC0;">Also reported by:</span>
+        <a href="https://sanangelolive.com/news/business/2026-12-21/back-nine-golf-simulator-open-march-2027" target="_blank" rel="noopener" style="color:#A0AEC0; text-decoration:none; border-bottom:1px solid #A0AEC066;">San Angelo LIVE!&nbsp;&#8599;</a>
+      </div>
+    </div>
+  </section>
+
+<footer class="footer">
+  <p>Golf Morning Edition · 2026-12-24 · Curated by Claude for Shane</p>
+  <p style="margin-top:0.5rem; font-size:0.65rem;">
+    Sources: Golf Business News · The Golf Business · Bunkered · Google Alert
+  </p>
+</footer>
+
+</body>
+</html>
